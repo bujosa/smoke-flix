@@ -1,6 +1,0 @@
-{
-  "name": "onzaflix",
-  "version": "1.0.0",
-  "entry": "app.oz",
-  "target": "all"
-}

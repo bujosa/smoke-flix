@@ -1,16 +1,16 @@
 {
-  "name": "onzaflix",
+  "name": "smokeflix",
   "version": "1.0.0",
   "private": true,
-  "description": "OnzaFlix — Full-stack Netflix-style streaming platform built in modular Onza",
+  "description": "SmokeFlix — Full-stack Netflix-style streaming platform built in modular Smoke",
   "scripts": {
-    "dev": "onza dev",
-    "check": "onza check",
-    "test": "onza test",
-    "verify": "onza verify --minify",
-    "build": "onza build --target all --minify",
-    "build:c": "onza build --target c --minify",
-    "build:edge": "onza build --target edge --minify",
+    "dev": "smoke dev",
+    "check": "smoke check",
+    "test": "smoke test",
+    "verify": "smoke verify --minify",
+    "build": "smoke build --target all --minify",
+    "build:c": "smoke build --target c --minify",
+    "build:edge": "smoke build --target edge --minify",
     "start": "node dist/server/server.mjs",
     "start:native": "./dist/c/main"
   }

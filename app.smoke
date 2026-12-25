@@ -1,12 +1,12 @@
-// OnzaFlix — Full-Stack Netflix-Style Streaming Platform in Modular Onza.
+// SmokeFlix — Full-Stack Netflix-Style Streaming Platform in Modular Smoke.
 import "./styles/cinema.css"
 import "./models"
 import "./middleware" as mw
 import "./services"
 import "./views"
 
-route "/" -> OnzaFlixHome
-route "/studio" -> OnzaFlixStudio
+route "/" -> SmokeFlixHome
+route "/studio" -> SmokeFlixStudio
 
 test "catalog seeding, filtering, kids mode, and studio stats" {
   let count = CatalogApi.seed()
@@ -67,7 +67,7 @@ test "playback progress, my list toggle, and community reviews" {
 test "middleware guards, auth sessions, and studio admin publishing" {
   let _ = CatalogApi.seed()
 
-  http.set_header("x-onzaflix-region", "eu-west")
+  http.set_header("x-smokeflix-region", "eu-west")
   mw.attach_cinema_context()
   assert http.ctx("region") == some("eu-west")
 
