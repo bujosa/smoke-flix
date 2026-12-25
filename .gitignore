@@ -1,6 +1,6 @@
 dist/
-.aether-data/
-.onza/
+.smoke-data/
+.smoke/
 node_modules/
 .DS_Store
 *.db

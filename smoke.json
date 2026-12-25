@@ -1,0 +1,6 @@
+{
+  "name": "smokeflix",
+  "version": "1.0.0",
+  "entry": "app.smoke",
+  "target": "all"
+}
