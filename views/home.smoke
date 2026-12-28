@@ -335,7 +335,7 @@ view SmokeFlixHome() uses [ui, net] {
         // 1. Sticky Netflix Cinema Navbar
         Row(justify: "between", align: "center", gap: 16, compact: "wrap", class: "smoke-nav") {
           Row(align: "center", gap: 16, compact: "wrap") {
-            Text("ONZAFLIX", class: "smoke-brand")
+            Text("SMOKEFLIX", class: "smoke-brand")
             Badge(text: "● 4K LIVE", tone: "danger", class: "smoke-live-pill")
             Tabs(
               items: ["Home", "Movies", "Series", "My List"],
@@ -392,7 +392,7 @@ view SmokeFlixHome() uses [ui, net] {
                 Column(gap: 13) {
                   Row(align: "center", gap: 8, compact: "wrap") {
                     if hero.original {
-                      Badge(text: "O ORIGINAL", tone: "danger")
+                      Badge(text: "S ORIGINAL", tone: "danger")
                     }
                     Badge(text: "4K HDR · ATMOS", tone: "info")
                     Badge(text: hero.maturity, tone: "warning")
