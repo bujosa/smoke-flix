@@ -95,7 +95,7 @@ view SmokeFlixStudio() uses [ui, net] {
       Column(gap: 20, width: "full") {
         Row(justify: "between", align: "center", gap: 16, compact: "wrap", class: "smoke-nav") {
           Row(align: "center", gap: 14) {
-            Text("ONZAFLIX STUDIO", class: "smoke-brand")
+            Text("SMOKEFLIX STUDIO", class: "smoke-brand")
             Badge(text: "Region: {stats.region}", tone: "info")
           }
           Row(align: "center", gap: 10) {

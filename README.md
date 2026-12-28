@@ -5,6 +5,8 @@
 
 # SmokeFlix — Full-Stack Netflix-Style Streaming Platform in Smoke
 
+<img src="docs/home.webp" alt="The home page: a title on top with its preview, and below the ones Alex left half way." width="100%">
+
 **SmokeFlix** is a complete, real-world full-stack streaming platform built 100% in modular **Smoke (`.smoke`)** — with zero npm dependencies on the backend, zero third-party UI libraries on the frontend, and SQLite persistence built in.
 
 It showcases how to organize a medium-to-large Smoke application using **folder barrel imports**, **declarative HTTP middleware**, **HMAC-SHA256 authentication**, **reactive dark-cinema UI**, **offline vector SVG poster art**, and an **interactive Canvas/Shader Cinema Player**.
