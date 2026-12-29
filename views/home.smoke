@@ -182,12 +182,12 @@ view SmokeFlixHome() uses [ui, net] {
     sync_catalog()
   }
 
-  fn toggle_list(tid: String) uses [net, ui] {
+  fn toggle_list(tid: String, button: String) uses [net, ui] {
     match PlaybackApi.toggle_my_list(active_profile_id, tid) {
       Ok(entry) => {
         watch_entries = PlaybackApi.entries(active_profile_id)
         if entry.in_list {
-          ui.burst()
+          ui.burst(button, "Saved")
           status_banner = "Saved to My List"
           ui.toast("Added to My List")
         } else {
@@ -257,7 +257,6 @@ view SmokeFlixHome() uses [ui, net] {
     player_paused = false
     detail_open = false
     player_open = true
-    ui.pulse()
 
     match PlaybackApi.save_progress(active_profile_id, t.id, initial_pos) {
       Ok(_) => { watch_entries = PlaybackApi.entries(active_profile_id) }
@@ -418,11 +417,12 @@ view SmokeFlixHome() uses [ui, net] {
                       on_click: () => start_watch(hero)
                     )
                     Button(
+                      control_id: "hero-list",
                       label: if in_list_ids.contains(hero.id) { "✓ My List" } else { "+ My List" },
                       variant: "secondary",
                       size: "lg",
                       class: "smoke-btn-glass",
-                      on_click: () => toggle_list(hero.id)
+                      on_click: () => toggle_list(hero.id, "hero-list")
                     )
                     Button(
                       label: "👍 Like",
@@ -550,10 +550,11 @@ view SmokeFlixHome() uses [ui, net] {
                     Row(gap: 8) {
                       Button(label: "▶ Play", variant: "primary", size: "sm", on_click: () => start_watch(t))
                       Button(
+                        control_id: "top-{t.id}-list",
                         label: if in_list_ids.contains(t.id) { "✓ Saved" } else { "+ List" },
                         variant: "secondary",
                         size: "sm",
-                        on_click: () => toggle_list(t.id)
+                        on_click: () => toggle_list(t.id, "top-{t.id}-list")
                       )
                       Button(label: "Info", variant: "ghost", size: "sm", on_click: () => open_details(t))
                     }
@@ -655,7 +656,7 @@ view SmokeFlixHome() uses [ui, net] {
                       Text("{t.match_score}% Match · {t.genre} · {t.year}", class: "smoke-meta-muted")
                       Row(gap: 8) {
                         Button(label: "▶ Play", variant: "primary", size: "sm", on_click: () => start_watch(t))
-                        Button(label: "Remove", variant: "ghost", size: "sm", on_click: () => toggle_list(t.id))
+                        Button(control_id: "mine-{t.id}-list", label: "Remove", variant: "ghost", size: "sm", on_click: () => toggle_list(t.id, "mine-{t.id}-list"))
                       }
                     }
                   }
@@ -711,10 +712,11 @@ view SmokeFlixHome() uses [ui, net] {
                         Row(gap: 8) {
                           Button(label: "▶ Play", variant: "primary", size: "sm", on_click: () => start_watch(t))
                           Button(
+                            control_id: "rail-{t.id}-list",
                             label: if in_list_ids.contains(t.id) { "✓ Saved" } else { "+ List" },
                             variant: "secondary",
                             size: "sm",
-                            on_click: () => toggle_list(t.id)
+                            on_click: () => toggle_list(t.id, "rail-{t.id}-list")
                           )
                           Button(label: "Info", variant: "ghost", size: "sm", on_click: () => open_details(t))
                         }
@@ -744,10 +746,11 @@ view SmokeFlixHome() uses [ui, net] {
                       Row(gap: 8) {
                         Button(label: "▶ Play", variant: "primary", size: "sm", on_click: () => start_watch(t))
                         Button(
+                          control_id: "found-{t.id}-list",
                           label: if in_list_ids.contains(t.id) { "✓ Saved" } else { "+ List" },
                           variant: "secondary",
                           size: "sm",
-                          on_click: () => toggle_list(t.id)
+                          on_click: () => toggle_list(t.id, "found-{t.id}-list")
                         )
                         Button(label: "Info", variant: "ghost", size: "sm", on_click: () => open_details(t))
                       }
@@ -824,9 +827,10 @@ view SmokeFlixHome() uses [ui, net] {
             Row(gap: 10, compact: "wrap") {
               Button(label: "▶ Play Now", variant: "primary", class: "smoke-btn-play", on_click: () => start_watch(t))
               Button(
+                control_id: "detail-list",
                 label: if in_list_ids.contains(t.id) { "✓ In My List" } else { "+ My List" },
                 variant: "secondary",
-                on_click: () => toggle_list(t.id)
+                on_click: () => toggle_list(t.id, "detail-list")
               )
               Button(label: "❤️ Like ({t.likes_count})", variant: "ghost", on_click: () => like_now(t.id, "Loved it!"))
             }
